@@ -109,15 +109,12 @@ wss.on("connection", (ws) => {
             `[Image Processing] Complete. Match: ${mediaAnalysis.comparison.matchingPercentage}%`
           );
 
-          // 4. Read the compressed (decompressed) image as base64 for broadcast
           const compressedBuffer = fs.readFileSync(compressedPath);
           const compressedBase64 = compressedBuffer.toString("base64");
           broadcastContent = `data:image/jpeg;base64,${compressedBase64}`;
 
-          // 5. Save compressed filename to DB
           dbContent = compressedFileName;
 
-          // 6. Save metadata JSON alongside the compressed image
           const metadataFileName = `${timestamp}-compressed.json`;
           const metadataPath = path.join(uploadDir, metadataFileName);
           fs.writeFileSync(
@@ -137,7 +134,6 @@ wss.on("connection", (ws) => {
           );
           console.log(`[Image Processing] Metadata saved: ${metadataFileName}`);
         } catch (processingError) {
-          // If Python/OpenCV processing fails, fall back to original behavior
           console.error("[Image Processing] Error:", processingError.message);
           console.log("[Image Processing] Falling back to original image...");
 
@@ -157,7 +153,6 @@ wss.on("connection", (ws) => {
         const base64Data = matches[2];
         const timestamp = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-        // 1. Save the ORIGINAL audio to originals/ directory
         const originalFileName = `${timestamp}-original.${ext}`;
         const originalPath = path.join(originalsDir, originalFileName);
         fs.writeFileSync(originalPath, base64Data, "base64");

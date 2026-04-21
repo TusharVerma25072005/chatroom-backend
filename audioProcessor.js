@@ -4,14 +4,6 @@ const path = require("path");
 const PYTHON_SCRIPT = path.join(__dirname, "audio_feature_extractor.py");
 const DEFAULT_SAMPLE_RATE = 8000;
 
-/**
- * Process an audio file: extract features, compress (downsample + mono), re-extract, compare.
- *
- * @param {string} originalPath     - Absolute path to the original audio file
- * @param {string} compressedPath   - Absolute path where compressed WAV will be saved
- * @param {number} targetSampleRate - Target sample rate for compression (default 8000 Hz)
- * @returns {Promise<object>}       - { originalFeatures, compressedFeatures, comparison }
- */
 function processAudio(
   originalPath,
   compressedPath,
